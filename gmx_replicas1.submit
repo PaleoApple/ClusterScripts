@@ -1,0 +1,30 @@
+# GROMACS HTCondor Job: Multi-replica GPU + Postprocessing
+
+Executable = run_gromacsLog.sh
+Arguments = $(Process)
+
+# ---- Optional policies ----
++WantFlocking = True
++WantPreempt  = True
+
+stream_output = True
+stream_error  = True
+
+transfer_input_files = production_nvt.tpr, gmx-gpu.sh, run_gromacsLog.sh
+should_transfer_files = YES
+transfer_output_files = rawtrajs, cleaned_trajs_andinfo, state_files
+when_to_transfer_output = ON_EXIT
+
+Output = logs/mdrun.run_$(Process).out
+Error  = logs/mdrun.run_$(Process).err
+Log    = logs/mdrun.cluster.log
+
+request_memory = 32GB
+request_cpus   = 8
+request_gpus   = 1
+
+#Remove processes that restart
+periodic_remove = JobRunCount > 1
+
+# queue 10 replicas
+queue 6
