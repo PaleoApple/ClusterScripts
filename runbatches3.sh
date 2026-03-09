@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SYSTEM_DIR="/cluster/research-groups/mccarty/Raphael/VL42C_antonVHP101Cseed001_taglessIDRff/Batch1/"
+SYSTEM_DIR="/cluster/research-groups/..."
 MASTER_DIR="$SYSTEM_DIR/master"
 WORK_DIR="$HOME/batch_work"
 TOTAL_BATCHES=2
